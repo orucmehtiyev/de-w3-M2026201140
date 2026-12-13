@@ -1,0 +1,49 @@
+erDiagram
+    dim_date {
+        INTEGER date_key PK
+        DATE full_date
+        INTEGER year
+        INTEGER month
+        INTEGER day
+        INTEGER quarter
+        VARCHAR month_name
+        INTEGER weekday
+        BOOLEAN is_weekend
+    }
+    dim_branch {
+        INTEGER branch_key PK
+        VARCHAR branch_name
+    }
+    dim_book {
+        INTEGER book_key PK
+        INTEGER book_id
+        VARCHAR title
+        VARCHAR category
+        DECIMAL price
+    }
+    dim_reader {
+        INTEGER reader_key PK
+        INTEGER reader_id
+        VARCHAR name
+        INTEGER branch_key FK
+        VARCHAR plan
+        DATE valid_from
+        DATE valid_to
+        BOOLEAN is_current
+    }
+    fact_loan {
+        BIGINT loan_key PK
+        INTEGER event_id
+        INTEGER reader_key FK
+        INTEGER book_key FK
+        INTEGER branch_key FK
+        INTEGER date_key FK
+        INTEGER quantity
+        DECIMAL revenue
+    }
+
+    dim_branch ||--o{ dim_reader : "oxucunun filialı"
+    dim_branch ||--o{ fact_loan : "hadisənin filialı"
+    dim_book   ||--o{ fact_loan : "götürülən kitab"
+    dim_reader ||--o{ fact_loan : "götürməni edən oxucu"
+    dim_date   ||--o{ fact_loan : "götürmə tarixi"
