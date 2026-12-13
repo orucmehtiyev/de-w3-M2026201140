@@ -1,0 +1,7 @@
+reader_id,name,branch_name,plan,valid_from,valid_to,is_current,total_versions
+22,oxucu_22,Nəsimi,premium,2026-01-01,2026-07-31,False,3
+22,oxucu_22,Nərimanov,premium,2026-08-01,2026-09-30,False,3
+22,oxucu_22,Nəsimi,premium,2026-10-01,,True,3
+577,oxucu_577,Nərimanov,standart,2026-01-01,2026-05-31,False,3
+577,oxucu_577,Nəsimi,premium,2026-06-01,2026-09-30,False,3
+577,oxucu_577,Binəqədi,premium,2026-10-01,,True,3

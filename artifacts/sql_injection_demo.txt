@@ -1,0 +1,19 @@
+[1] ZƏİF kod, normal giriş: 'Nəsimi'
+  nəticə: 1 sətir
+  Nəsimi | 8403 | 472549.73
+
+[2] ZƏİF kod, injection girişi: "Nəsimi' OR '1'='1"
+  nəticə: 3 sətir
+  Binəqədi | 8211 | 458585.44
+  Nərimanov | 8386 | 467861.62
+  Nəsimi | 8403 | 472549.73
+
+[3] TƏHLÜKƏSİZ kod, normal giriş: 'Nəsimi'
+  nəticə: 1 sətir
+  Nəsimi | 8403 | 472549.73
+
+[4] TƏHLÜKƏSİZ kod, injection girişi: "Nəsimi' OR '1'='1"
+  nəticə: 0 sətir
+
+Baza bütövdür (injection cədvəli silmədi):
+  dim_book=300, dim_branch=3, dim_date=332, dim_reader=834, fact_loan=25000

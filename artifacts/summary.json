@@ -1,0 +1,261 @@
+{
+  "row_counts": {
+    "dim_date": 332,
+    "dim_branch": 3,
+    "dim_book": 300,
+    "dim_reader": 834,
+    "fact_loan": 25000,
+    "reader_versions_added": 34,
+    "changes_rows": 40
+  },
+  "verify": {
+    "rows": {
+      "dim_date": 332,
+      "dim_branch": 3,
+      "dim_book": 300,
+      "dim_reader": 834,
+      "fact_loan": 25000
+    },
+    "fk_orphans": 0,
+    "reader_current_versions": 800,
+    "reader_ids": 800,
+    "max_versions": 3,
+    "noop_versions": 0,
+    "fact_revenue": 1398996.79,
+    "fact_quantity": 62610,
+    "min_revenue": 2.01,
+    "date_coverage_missing": 0,
+    "unused_books": 0,
+    "top_month": [
+      "2026-10",
+      2356,
+      132453.73
+    ],
+    "top_book": [
+      "kitab_212",
+      98,
+      10304.52
+    ],
+    "branch_revenue": [
+      [
+        "Nəsimi",
+        8403,
+        472549.73
+      ],
+      [
+        "Nərimanov",
+        8386,
+        467861.62
+      ],
+      [
+        "Binəqədi",
+        8211,
+        458585.44
+      ]
+    ]
+  },
+  "query_timings": {
+    "01_branch_monthly.sql": {
+      "rows": 33,
+      "seconds": 0.0238,
+      "params": {
+        "start_date": "2026-01-01",
+        "end_date": "2026-11-28"
+      }
+    },
+    "02_top3_items.sql": {
+      "rows": 33,
+      "seconds": 0.04,
+      "params": {
+        "year": 2026
+      }
+    },
+    "03_branch_growth.sql": {
+      "rows": 33,
+      "seconds": 0.0282,
+      "params": {
+        "start_date": "2026-01-01",
+        "end_date": "2026-11-28"
+      }
+    },
+    "04_unused_items.sql": {
+      "rows": 0,
+      "seconds": 0.0112,
+      "params": {}
+    },
+    "05_scd1_vs_scd2.sql": {
+      "rows": 3,
+      "seconds": 0.0171,
+      "params": {}
+    },
+    "06_branch_month_detail.sql": {
+      "rows": 1,
+      "seconds": 0.0071,
+      "params": {
+        "branch_name": "Nəsimi",
+        "start_date": "2026-08-01",
+        "end_date": "2026-08-31"
+      }
+    },
+    "07_most_changed_versions.sql": {
+      "rows": 6,
+      "seconds": 0.0091,
+      "params": {}
+    },
+    "08_reader_loans.sql": {
+      "rows": 24,
+      "seconds": 0.0167,
+      "params": {
+        "reader_id": 22
+      }
+    }
+  },
+  "index_experiment": {
+    "runs": 15,
+    "indexes": [
+      "CREATE INDEX idx_fact_reader ON fact_loan(reader_key)",
+      "CREATE INDEX idx_fact_date ON fact_loan(date_key)",
+      "CREATE INDEX idx_fact_branch_date ON fact_loan(branch_key, date_key)",
+      "CREATE INDEX idx_dim_date_full ON dim_date(full_date)"
+    ],
+    "top_branch": "Nəsimi",
+    "top_reader": 22,
+    "results": {
+      "slowest": {
+        "query": "01_branch_monthly.sql",
+        "before_times": [
+          0.0119,
+          0.0114,
+          0.0105,
+          0.0089,
+          0.0097,
+          0.0108,
+          0.0116,
+          0.0096,
+          0.0117,
+          0.0123,
+          0.0118,
+          0.0125,
+          0.0125,
+          0.0113,
+          0.0134
+        ],
+        "after_times": [
+          0.0159,
+          0.0163,
+          0.0137,
+          0.0128,
+          0.012,
+          0.0128,
+          0.0106,
+          0.0105,
+          0.0089,
+          0.0087,
+          0.0075,
+          0.0105,
+          0.0092,
+          0.0096,
+          0.0086
+        ],
+        "before_median_seconds": 0.0116,
+        "after_median_seconds": 0.0105,
+        "before_min_seconds": 0.0089,
+        "after_min_seconds": 0.0075,
+        "speedup_median": 1.1,
+        "plan_changed": false,
+        "fact_scan_before": "SEQ_SCAN",
+        "fact_scan_after": "SEQ_SCAN"
+      },
+      "selective": {
+        "query": "06_branch_month_detail.sql",
+        "before_times": [
+          0.008,
+          0.0062,
+          0.0068,
+          0.006,
+          0.0045,
+          0.0046,
+          0.0056,
+          0.0043,
+          0.0036,
+          0.0036,
+          0.0045,
+          0.0039,
+          0.0047,
+          0.0065,
+          0.0052
+        ],
+        "after_times": [
+          0.0047,
+          0.0065,
+          0.0071,
+          0.0065,
+          0.0067,
+          0.0057,
+          0.006,
+          0.0059,
+          0.0048,
+          0.0059,
+          0.0067,
+          0.0047,
+          0.008,
+          0.0066,
+          0.0075
+        ],
+        "before_median_seconds": 0.0047,
+        "after_median_seconds": 0.0065,
+        "before_min_seconds": 0.0036,
+        "after_min_seconds": 0.0047,
+        "speedup_median": 0.72,
+        "plan_changed": false,
+        "fact_scan_before": "SEQ_SCAN",
+        "fact_scan_after": "SEQ_SCAN"
+      },
+      "point_lookup": {
+        "query": "08_reader_loans.sql",
+        "before_times": [
+          0.0062,
+          0.0084,
+          0.0069,
+          0.0047,
+          0.0062,
+          0.0077,
+          0.0066,
+          0.0076,
+          0.0073,
+          0.0055,
+          0.0063,
+          0.0058,
+          0.0064,
+          0.0055,
+          0.0096
+        ],
+        "after_times": [
+          0.0104,
+          0.01,
+          0.011,
+          0.0077,
+          0.0076,
+          0.0084,
+          0.0102,
+          0.0092,
+          0.0079,
+          0.0093,
+          0.008,
+          0.0103,
+          0.0095,
+          0.01,
+          0.0066
+        ],
+        "before_median_seconds": 0.0064,
+        "after_median_seconds": 0.0093,
+        "before_min_seconds": 0.0047,
+        "after_min_seconds": 0.0066,
+        "speedup_median": 0.69,
+        "plan_changed": false,
+        "fact_scan_before": "SEQ_SCAN",
+        "fact_scan_after": "SEQ_SCAN"
+      }
+    }
+  }
+}

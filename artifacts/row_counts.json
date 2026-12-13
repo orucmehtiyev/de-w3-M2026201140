@@ -1,0 +1,9 @@
+{
+  "dim_date": 332,
+  "dim_branch": 3,
+  "dim_book": 300,
+  "dim_reader": 834,
+  "fact_loan": 25000,
+  "reader_versions_added": 34,
+  "changes_rows": 40
+}

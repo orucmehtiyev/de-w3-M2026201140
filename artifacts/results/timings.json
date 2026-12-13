@@ -1,0 +1,56 @@
+{
+  "01_branch_monthly.sql": {
+    "rows": 33,
+    "seconds": 0.025,
+    "params": {
+      "start_date": "2026-01-01",
+      "end_date": "2026-11-28"
+    }
+  },
+  "02_top3_items.sql": {
+    "rows": 33,
+    "seconds": 0.0194,
+    "params": {
+      "year": 2026
+    }
+  },
+  "03_branch_growth.sql": {
+    "rows": 33,
+    "seconds": 0.0239,
+    "params": {
+      "start_date": "2026-01-01",
+      "end_date": "2026-11-28"
+    }
+  },
+  "04_unused_items.sql": {
+    "rows": 0,
+    "seconds": 0.0102,
+    "params": {}
+  },
+  "05_scd1_vs_scd2.sql": {
+    "rows": 3,
+    "seconds": 0.0161,
+    "params": {}
+  },
+  "06_branch_month_detail.sql": {
+    "rows": 1,
+    "seconds": 0.0121,
+    "params": {
+      "branch_name": "Nəsimi",
+      "start_date": "2026-08-01",
+      "end_date": "2026-08-31"
+    }
+  },
+  "07_most_changed_versions.sql": {
+    "rows": 6,
+    "seconds": 0.0088,
+    "params": {}
+  },
+  "08_reader_loans.sql": {
+    "rows": 24,
+    "seconds": 0.0119,
+    "params": {
+      "reader_id": 22
+    }
+  }
+}
