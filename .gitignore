@@ -1,0 +1,19 @@
+# Xam OLTP CSV-ləri repoya yüklənmir — generator + ID ilə bərpa olunur
+kitabxana_people_*.csv
+kitabxana_items_*.csv
+kitabxana_events_*.csv
+kitabxana_changes_*.csv
+
+# Baza faylı (kod ilə yenidən qurulur)
+*.duckdb
+*.duckdb.wal
+artifacts/injection_demo.duckdb
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Müvəqqəti
+*.log

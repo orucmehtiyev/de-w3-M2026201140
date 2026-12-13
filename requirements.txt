@@ -1,0 +1,6 @@
+pandas>=2.2
+duckdb>=1.1
+SQLAlchemy>=2.0
+duckdb-engine>=0.13
+pillow>=10
+
