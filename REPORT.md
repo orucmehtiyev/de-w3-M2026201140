@@ -411,13 +411,15 @@ Aralıqlar bir neçə ayrı ölçmə run-undan götürülüb; dəqiq son run
 
 **Nəticə və izah.** DuckDB 2.0.1-də 25 000 sətirlik fakt üçün optimallaşdırıcı hər üç
 sorğuda **Sequential Scan** seçir; indekslər plan strukturunu dəyişmir. Median vaxtlar
-run-dan run-a ±30% dəyişir (CPU tezliyi, cache, OS yükü), buna görə cədvəldə minimum
-götürülüb və heç bir ciddi sürət qazancı iddia edilmir. Səbəb: DuckDB sütun əsaslı
-saxlayır, zonaxəritələri və dinamik filtrlər tətbiq edir; bu həcmdə tam skan indeks
-gedişindən ucuzdur. Planda görünən `Index Scan` sətirləri kiçik ölçülərə (`dim_branch`
-PK, `dim_date` UNIQUE) aiddir, fakt cədvəlinə yox. Buna görə istehsalatda bu iş yükü
-üçün əlavə indeks tövsiyə etmirəm: onlar yazma və disk xərcini artırır, oxuma qazancı
-vermir. Tələb olunan ölçmə yenə də tam aparılıb və planlar saxlanılıb:
+run-dan run-a kəskin dəyişir: bəzi ölçmələrdə 1,4× "sürət", bəzilərində 0,7× "yavaşlama"
+alınır — işarəsi belə dəyişdiyi üçün bunu real qazanc kimi qəbul etmək olmaz. Səbəb:
+25 000 sətir çox kiçikdir, ölçmə CPU tezliyi və cache effektlərinə həssasdır. Cədvəldə
+buna görə aralıq verilib və heç bir ciddi sürət qazancı iddia edilmir. DuckDB sütun
+əsaslı saxlayır, zonaxəritələri və dinamik filtrlər tətbiq edir; bu həcmdə tam skan
+indeks gedişindən ucuzdur. Planda görünən `Index Scan` sətirləri kiçik ölçülərə
+(`dim_branch` PK, `dim_date` UNIQUE) aiddir, fakt cədvəlinə yox. Buna görə istehsalatda
+bu iş yükü üçün əlavə indeks tövsiyə etmirəm: onlar yazma və disk xərcini artırır,
+oxuma qazancı vermir. Tələb olunan ölçmə yenə də tam aparılıb və planlar saxlanılıb:
 
 - `artifacts/explain_slowest_before.txt` / `..._after.txt`
 - `artifacts/explain_selective_before.txt` / `..._after.txt`
