@@ -1,10 +1,13 @@
 whoami: oruc-mehtiyev\admin
-date:   2026-12-13 13:10
+date:   2026-12-13 13:15
 ID:     M2026201140
 cmds:   git log --oneline --decorate
 ------------------------------------------------------------------------------
 $ git log --oneline --decorate
-5890ac7 (HEAD -> master) chore(screenshots): whoami/date/ID başlıqlı ekran görüntüləri və alətlər
+a70fe73 (HEAD -> master, origin/master) chore: təhvil arxivlərini Git-dən kənarda saxla
+bf5a007 docs: indeks ölçmələrinin dəyişkənliyini dəqiqləşdir
+a18e66c docs(screenshots): mənalı commit tarixçəsinin görüntüsü
+5890ac7 chore(screenshots): whoami/date/ID başlıqlı ekran görüntüləri və alətlər
 bf26439 docs: hesabat, qərar jurnalı, AI bəyanı və README
 74e1d4d test(artifacts): yekun nəticələr, planlar və ölçmə faylları
 46645b0 feat(verify): bütövlük yoxlamaları və tək komanda ilə tam icra
