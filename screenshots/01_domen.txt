@@ -1,0 +1,40 @@
+whoami: oruc-mehtiyev\admin
+date:   2026-12-13 13:00
+ID:     M2026201140
+cmds:   C:\Users\User\AppData\Local\Programs\Python\Python311\python.exe -m tools.show_profile
+------------------------------------------------------------------------------
+$ C:\Users\User\AppData\Local\Programs\Python\Python311\python.exe -m tools.show_profile
+ID: 2026201140 | domen: kitabxana
+varlıqlar: oxucu, kitab, götürmə
+filiallar: Nəsimi, Binəqədi, Nərimanov
+
+--- people: 800 sətir x 4 sütun ---
+ person_id    name   branch     plan
+         1 oxucu_1 Binəqədi  premium
+         2 oxucu_2 Binəqədi standart
+         3 oxucu_3 Binəqədi  premium
+
+--- items: 300 sətir x 4 sütun ---
+ item_id   title category  price
+       1 kitab_1        B  25.28
+       2 kitab_2        D   9.66
+       3 kitab_3        D   9.11
+
+--- events: 25000 sətir x 6 sütun ---
+ event_id  person_id  item_id    branch event_date  quantity
+        1          5       53 Nərimanov 2026-11-04         4
+        2         38      216  Binəqədi 2026-04-04         2
+        3        220       17 Nərimanov 2026-11-23         3
+
+--- changes: 40 sətir x 4 sütun ---
+ person_id new_branch new_plan changed_at
+       334   Binəqədi standart 2026-09-01
+       637  Nərimanov standart 2026-07-01
+       357  Nərimanov  premium 2026-08-01
+
+events tarix aralığı: 2026-01-01 → 2026-11-28
+events filial payı:
+branch
+Nəsimi       8403
+Nərimanov    8386
+Binəqədi     8211

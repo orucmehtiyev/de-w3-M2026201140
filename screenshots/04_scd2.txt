@@ -1,0 +1,26 @@
+whoami: oruc-mehtiyev\admin
+date:   2026-12-13 13:08
+ID:     M2026201140
+cmds:   C:\Users\User\AppData\Local\Programs\Python\Python311\python.exe -m tools.show_scd2
+------------------------------------------------------------------------------
+$ C:\Users\User\AppData\Local\Programs\Python\Python311\python.exe -m tools.show_scd2
+dim_reader: cəmi sətir, cari versiya, unikal oxucu
+ versions  current  readers
+      834    800.0      800
+
+Ən çox versiyası olan oxucular:
+ reader_id  versions
+        22         3
+       577         3
+        31         2
+        41         2
+        86         2
+
+Onların bütün versiyaları:
+ reader_id      name branch_name     plan valid_from   valid_to  is_current
+        22  oxucu_22      Nəsimi  premium 2026-01-01 2026-07-31       False
+        22  oxucu_22   Nərimanov  premium 2026-08-01 2026-09-30       False
+        22  oxucu_22      Nəsimi  premium 2026-10-01        NaT        True
+       577 oxucu_577   Nərimanov standart 2026-01-01 2026-05-31       False
+       577 oxucu_577      Nəsimi  premium 2026-06-01 2026-09-30       False
+       577 oxucu_577    Binəqədi  premium 2026-10-01        NaT        True

@@ -1,0 +1,64 @@
+whoami: oruc-mehtiyev\admin
+date:   2026-12-13 13:08
+ID:     M2026201140
+cmds:   C:\Users\User\AppData\Local\Programs\Python\Python311\python.exe -m w3.load && C:\Users\User\AppData\Local\Programs\Python\Python311\python.exe -m w3.verify
+------------------------------------------------------------------------------
+$ C:\Users\User\AppData\Local\Programs\Python\Python311\python.exe -m w3.load
+{
+  "dim_date": 332,
+  "dim_branch": 3,
+  "dim_book": 300,
+  "dim_reader": 834,
+  "fact_loan": 25000,
+  "reader_versions_added": 34,
+  "changes_rows": 40
+}
+Baza: C:\Users\User\Documents\Default Project\de-w3-M2026201140\warehouse.duckdb
+
+$ C:\Users\User\AppData\Local\Programs\Python\Python311\python.exe -m w3.verify
+{
+  "rows": {
+    "dim_date": 332,
+    "dim_branch": 3,
+    "dim_book": 300,
+    "dim_reader": 834,
+    "fact_loan": 25000
+  },
+  "fk_orphans": 0,
+  "reader_current_versions": 800,
+  "reader_ids": 800,
+  "max_versions": 3,
+  "noop_versions": 0,
+  "fact_revenue": 1398996.79,
+  "fact_quantity": 62610,
+  "min_revenue": 2.01,
+  "date_coverage_missing": 0,
+  "unused_books": 0,
+  "top_month": [
+    "2026-10",
+    2356,
+    132453.73
+  ],
+  "top_book": [
+    "kitab_212",
+    98,
+    10304.52
+  ],
+  "branch_revenue": [
+    [
+      "Nəsimi",
+      8403,
+      472549.73
+    ],
+    [
+      "Nərimanov",
+      8386,
+      467861.62
+    ],
+    [
+      "Binəqədi",
+      8211,
+      458585.44
+    ]
+  ]
+}

@@ -1,0 +1,73 @@
+whoami: oruc-mehtiyev\admin
+date:   2026-12-13 13:00
+ID:     M2026201140
+cmds:   C:\Users\User\AppData\Local\Programs\Python\Python311\python.exe -m tools.show_schema
+------------------------------------------------------------------------------
+$ C:\Users\User\AppData\Local\Programs\Python\Python311\python.exe -m tools.show_schema
+  1 | -- Həftə 3 — ulduz sxemi (DuckDB)
+  2 | -- Domen: kitabxana (oxucu, kitab, götürmə) · ID: M2026201140
+  3 | --
+  4 | -- Fakt cədvəlinin dənəvərliyi: BİR SƏTİR = BİR GÖTÜRMƏ HADİSƏSİ
+  5 | -- (bir oxucunun bir kitabı bir filialda, bir tarixdə götürməsi).
+  6 | 
+  7 | DROP TABLE IF EXISTS fact_loan;
+  8 | DROP TABLE IF EXISTS dim_reader;
+  9 | DROP TABLE IF EXISTS dim_book;
+ 10 | DROP TABLE IF EXISTS dim_branch;
+ 11 | DROP TABLE IF EXISTS dim_date;
+ 12 | 
+ 13 | -- ---------------------------------------------------------------------------
+ 14 | -- Ölçülər
+ 15 | -- ---------------------------------------------------------------------------
+ 16 | CREATE TABLE dim_date (
+ 17 |     date_key    INTEGER      PRIMARY KEY,
+ 18 |     full_date   DATE         NOT NULL UNIQUE,
+ 19 |     year        INTEGER      NOT NULL CHECK (year BETWEEN 2000 AND 2100),
+ 20 |     month       INTEGER      NOT NULL CHECK (month BETWEEN 1 AND 12),
+ 21 |     day         INTEGER      NOT NULL CHECK (day BETWEEN 1 AND 31),
+ 22 |     quarter     INTEGER      NOT NULL CHECK (quarter BETWEEN 1 AND 4),
+ 23 |     month_name  VARCHAR      NOT NULL,
+ 24 |     weekday     INTEGER      NOT NULL CHECK (weekday BETWEEN 0 AND 6),  -- 0 = bazar ertəsi
+ 25 |     is_weekend  BOOLEAN      NOT NULL
+ 26 | );
+ 27 | 
+ 28 | CREATE TABLE dim_branch (
+ 29 |     branch_key  INTEGER  PRIMARY KEY,
+ 30 |     branch_name VARCHAR  NOT NULL UNIQUE
+ 31 | );
+ 32 | 
+ 33 | CREATE TABLE dim_book (
+ 34 |     book_key  INTEGER       PRIMARY KEY,
+ 35 |     book_id   INTEGER       NOT NULL UNIQUE,
+ 36 |     title     VARCHAR       NOT NULL,
+ 37 |     category  VARCHAR       NOT NULL CHECK (category IN ('A', 'B', 'C', 'D')),
+ 38 |     price     DECIMAL(10,2) NOT NULL CHECK (price >= 0)
+ 39 | );
+ 40 | 
+ 41 | -- SCD Type 2: bir oxucunun bir neçə versiyası ola bilər
+ 42 | CREATE TABLE dim_reader (
+ 43 |     reader_key  INTEGER  PRIMARY KEY,
+ 44 |     reader_id   INTEGER  NOT NULL,
+ 45 |     name        VARCHAR  NOT NULL,
+ 46 |     branch_key  INTEGER  NOT NULL REFERENCES dim_branch(branch_key),
+ 47 |     plan        VARCHAR  NOT NULL CHECK (plan IN ('standart', 'premium')),
+ 48 |     valid_from  DATE     NOT NULL,
+ 49 |     valid_to    DATE,
+ 50 |     is_current  BOOLEAN  NOT NULL,
+ 51 |     UNIQUE (reader_id, valid_from),
+ 52 |     CHECK (valid_to IS NULL OR valid_to >= valid_from)
+ 53 | );
+ 54 | 
+ 55 | -- ---------------------------------------------------------------------------
+ 56 | -- Fakt
+ 57 | -- ---------------------------------------------------------------------------
+ 58 | CREATE TABLE fact_loan (
+ 59 |     loan_key    BIGINT        PRIMARY KEY,
+ 60 |     event_id    INTEGER       NOT NULL UNIQUE,   -- OLTP təbii açarı
+ 61 |     reader_key  INTEGER       NOT NULL REFERENCES dim_reader(reader_key),
+ 62 |     book_key    INTEGER       NOT NULL REFERENCES dim_book(book_key),
+ 63 |     branch_key  INTEGER       NOT NULL REFERENCES dim_branch(branch_key),
+ 64 |     date_key    INTEGER       NOT NULL REFERENCES dim_date(date_key),
+ 65 |     quantity    INTEGER       NOT NULL CHECK (quantity BETWEEN 1 AND 4),
+ 66 |     revenue     DECIMAL(12,2) NOT NULL CHECK (revenue >= 0)
+ 67 | );

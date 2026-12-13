@@ -1,0 +1,82 @@
+whoami: oruc-mehtiyev\admin
+date:   2026-12-13 13:08
+ID:     M2026201140
+cmds:   C:\Users\User\AppData\Local\Programs\Python\Python311\python.exe -m w3.run_queries
+------------------------------------------------------------------------------
+$ C:\Users\User\AppData\Local\Programs\Python\Python311\python.exe -m w3.run_queries
+
+=== 01_branch_monthly.sql | 33 sətir | 25.0 ms ===
+branch_name   month  events  items  revenue
+   Binəqədi 2026-01     811   2093 46320.60
+   Binəqədi 2026-02     727   1827 40947.61
+   Binəqədi 2026-03     707   1696 37943.27
+   Binəqədi 2026-04     734   1880 40864.23
+   Binəqədi 2026-05     754   1912 42256.51
+   Binəqədi 2026-06     691   1771 39076.80
+   Binəqədi 2026-07     759   1931 42147.52
+   Binəqədi 2026-08     759   1866 42845.09
+   Binəqədi 2026-09     740   1837 40826.87
+   Binəqədi 2026-10     793   1941 44485.22
+
+=== 02_top3_items.sql | 33 sətir | 19.4 ms ===
+ year  month  rnk     title  revenue  items
+ 2026      1    1  kitab_64  1638.90     45
+ 2026      1    2  kitab_94  1276.56     36
+ 2026      1    3 kitab_249  1212.44     34
+ 2026      2    1 kitab_204  1589.28     44
+ 2026      2    2 kitab_242  1484.42     46
+ 2026      2    3 kitab_299  1478.00     50
+ 2026      3    1 kitab_297  1398.23     37
+ 2026      3    2 kitab_212  1318.02     33
+ 2026      3    3  kitab_32  1263.36     32
+ 2026      4    1 kitab_157  1512.00     40
+
+=== 03_branch_growth.sql | 33 sətir | 23.9 ms ===
+branch_name   month  revenue  prev_revenue  growth_pct
+   Binəqədi 2026-01 46320.60           NaN         NaN
+   Binəqədi 2026-02 40947.61      46320.60      -11.60
+   Binəqədi 2026-03 37943.27      40947.61       -7.34
+   Binəqədi 2026-04 40864.23      37943.27        7.70
+   Binəqədi 2026-05 42256.51      40864.23        3.41
+   Binəqədi 2026-06 39076.80      42256.51       -7.52
+   Binəqədi 2026-07 42147.52      39076.80        7.86
+   Binəqədi 2026-08 42845.09      42147.52        1.66
+   Binəqədi 2026-09 40826.87      42845.09       -4.71
+   Binəqədi 2026-10 44485.22      40826.87        8.96
+
+=== 04_unused_items.sql | 0 sətir | 10.2 ms ===
+Empty DataFrame
+Columns: [book_id, title, category, price]
+Index: []
+
+=== 05_scd1_vs_scd2.sql | 3 sətir | 16.1 ms ===
+branch_name  events_scd2  revenue_scd2  revenue_scd1  diff_scd2_minus_scd1
+   Binəqədi         8148     455025.05     460115.92              -5090.87
+  Nərimanov         8492     478713.47     476883.24               1830.23
+     Nəsimi         8360     465258.27     461997.63               3260.64
+
+=== 06_branch_month_detail.sql | 1 sətir | 12.1 ms ===
+branch_name   month  events  items  revenue
+     Nəsimi 2026-08     768   1953  44338.3
+
+=== 07_most_changed_versions.sql | 6 sətir | 8.8 ms ===
+ reader_id      name branch_name     plan valid_from   valid_to  is_current  total_versions
+        22  oxucu_22      Nəsimi  premium 2026-01-01 2026-07-31       False               3
+        22  oxucu_22   Nərimanov  premium 2026-08-01 2026-09-30       False               3
+        22  oxucu_22      Nəsimi  premium 2026-10-01       None        True               3
+       577 oxucu_577   Nərimanov standart 2026-01-01 2026-05-31       False               3
+       577 oxucu_577      Nəsimi  premium 2026-06-01 2026-09-30       False               3
+       577 oxucu_577    Binəqədi  premium 2026-10-01       None        True               3
+
+=== 08_reader_loans.sql | 24 sətir | 11.9 ms ===
+ full_date branch_name     title  quantity  revenue
+2026-01-11      Nəsimi kitab_168         4   154.76
+2026-01-19   Nərimanov kitab_171         1    11.45
+2026-01-22    Binəqədi kitab_129         2    38.90
+2026-03-03   Nərimanov kitab_179         4   129.40
+2026-03-19      Nəsimi  kitab_19         1    37.66
+2026-03-21      Nəsimi kitab_249         4   142.64
+2026-04-13    Binəqədi  kitab_96         3    56.85
+2026-05-17    Binəqədi kitab_215         3    57.78
+2026-06-02   Nərimanov kitab_110         1    38.22
+2026-06-07   Nərimanov  kitab_84         3   114.33
