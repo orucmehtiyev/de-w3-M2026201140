@@ -17,3 +17,6 @@ __pycache__/
 
 # Müvəqqəti
 *.log
+
+# Təhvil üçün yaradılan arxivlər (Git tarixçəsinə daxil deyil)
+de-w3-*.zip
