@@ -1,0 +1,19 @@
+whoami: oruc-mehtiyev\admin
+date:   2026-12-13 13:10
+ID:     M2026201140
+cmds:   git log --oneline --decorate
+------------------------------------------------------------------------------
+$ git log --oneline --decorate
+5890ac7 (HEAD -> master) chore(screenshots): whoami/date/ID başlıqlı ekran görüntüləri və alətlər
+bf26439 docs: hesabat, qərar jurnalı, AI bəyanı və README
+74e1d4d test(artifacts): yekun nəticələr, planlar və ölçmə faylları
+46645b0 feat(verify): bütövlük yoxlamaları və tək komanda ilə tam icra
+c6e1d1d feat(security): zəif və parametrli sorğu ilə SQL injection nümayişi
+b1a5864 feat(benchmark): indeksdən əvvəl/sonra EXPLAIN ANALYZE ölçməsi
+a6f9318 feat(queries): SCD versiyaları, filial drill-down və point lookup
+c0e59c9 feat(queries): a–e analitik sorğular və parametrli icra
+e21b59f feat(load): DuckDB ulduz sxeminə SQLAlchemy yükləmə
+0a3ba6b feat(scd2): oxucu ölçüsü üçün SCD Type 2 versiyalaşdırma
+3e2799e feat(config): domen, yollar və fərdi ID konfiqurasiyası
+4257e12 feat(schema): ulduz sxemi DDL və Mermaid erDiagram
+a1b2097 chore: Həftə 3 layihəsinin karkası və fərdi generator
